@@ -1,6 +1,8 @@
 # AGENTS.md — Accessibility Checklist Manager
 
-Concise, repository-specific rules for AI coding agents. Do not duplicate specs here—read the referenced docs on demand.
+**Scope:** Developer-facing instructions for AI coding agents only. These rules guide development workflows and are **not integrated** into the application runtime or user interface.
+
+Concise, repository-specific rules for AI coding agents during development. Read the referenced docs on demand when needed.
 
 ## Reference Docs (Read On Demand)
 
@@ -10,17 +12,18 @@ Concise, repository-specific rules for AI coding agents. Do not duplicate specs 
 
 ## Tooling & Verification
 
-- **Package manager / toolchain:** Node.js + `npm` + Vite (`react-ts` template, TypeScript strict mode). *(Note: the repo is currently pre-scaffold; once `package.json` exists, use the commands below.)*
-- **Pre-completion checks (once scaffolded):**
-  - Type-check: `npx tsc --noEmit`
+- **Package manager / toolchain:** Node.js + `npm` + Vite (`react-ts`, TypeScript strict mode in `tsconfig.json` / `tsconfig.node.json`, `oxlint`).
+- **Pre-completion checks:**
+  - Type-check: `npm run typecheck` (or `npx tsc --noEmit` for `src/`)
+  - Lint: `npm run lint` (`oxlint` via `.oxlintrc.json`)
   - Production build: `npm run build`
   - Tests (when present): `npm test`
   - Workspace integrity: `pine doctor`
-- **New clone setup:** Run `pine setup merge` once so `.pine/tickets/*.md` uses Pine's field-level git merge driver.
+- **New clone setup:** Run `npm install` and `pine setup merge` once so `.pine/tickets/*.md` uses Pine's field-level git merge driver.
 
 ## Architecture & State Rules
 
-- **Stack:** Functional React 18+ components only, React Router v6+, Material UI v5+ (`@mui/material`, `@mui/icons-material`, Emotion), Context + `useReducer`, and `localStorage` via typed `useLocalStorage<T>`.
+- **Stack:** Functional React components only (React 19), React Router v6 (`react-router-dom`), Material UI v5 (`@mui/material`, `@mui/icons-material`, Emotion), Context + `useReducer`, and `localStorage` via typed `useLocalStorage<T>`.
 - **Normalized findings:** Store `Review.findings` as `Record<string, Finding>` keyed by `criterionId` (never an array), updated immutably. When `status !== 'fail'`, `severity` must be `null`.
 - **Seed & empty state:** Default `localStorage` state must be empty on first visit, offering both **Create New Audit** and a one-click **Load Sample Audit** action.
 - **Storage resilience:** `useLocalStorage` must safely handle malformed JSON and `QuotaExceededError` without crashing the UI.

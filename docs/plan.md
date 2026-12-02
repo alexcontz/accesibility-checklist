@@ -459,7 +459,7 @@ export interface ReviewMetrics {
     * Selected **text-only evidence** (snippets, selectors, steps, URLs) to eliminate `localStorage` quota exhaustion.
     * Selected **native `window.print()` + `@media print`** instead of client-side PDF libraries.
     * Selected **empty default state + one-click "Load Sample Audit"** to showcase both empty state handling and immediate demo capability.
-* *(Implementation changes will be appended here as development progresses.)*
+* **2025-12-02: Agent scope clarification** — `.agents/` and `AGENTS.md` are developer-facing documentation for AI coding assistants only, not integrated into application runtime or UI. No registration mechanism needed.
 
 ---
 
