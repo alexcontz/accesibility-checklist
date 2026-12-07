@@ -1,0 +1,218 @@
+[
+  {
+    "id": "lbl-01",
+    "topic": "Labels & Names",
+    "wcagLevel": "A",
+    "wcagCriterion": "1.3.1 Info and Relationships",
+    "title": "Form inputs have programmatic labels",
+    "description": "Every text input, select, checkbox, and radio control has a programmatically associated label.",
+    "guidance": "Inspect form fields in DevTools and verify each uses an explicit <label for> binding, wrapping <label>, or aria-label/aria-labelledby."
+  },
+  {
+    "id": "lbl-02",
+    "topic": "Labels & Names",
+    "wcagLevel": "A",
+    "wcagCriterion": "4.1.2 Name, Role, Value",
+    "title": "Icon-only controls have accessible names",
+    "description": "Buttons and interactive controls that display only icons expose a clear accessible name to assistive technologies.",
+    "guidance": "Check close, menu, search, and delete icon buttons in the Accessibility Tree to confirm each exposes a concise accessible name."
+  },
+  {
+    "id": "lbl-03",
+    "topic": "Labels & Names",
+    "wcagLevel": "A",
+    "wcagCriterion": "2.4.4 Link Purpose (In Context)",
+    "title": "Links have clear, descriptive text",
+    "description": "Link text communicates the destination or action without relying on vague phrases like 'Click here' or 'Read more'.",
+    "guidance": "Scan all links out of context and confirm each clearly describes where it navigates or what it triggers."
+  },
+  {
+    "id": "lbl-04",
+    "topic": "Labels & Names",
+    "wcagLevel": "A",
+    "wcagCriterion": "2.4.2 Page Titled",
+    "title": "Page has a unique, descriptive title",
+    "description": "The document <title> accurately reflects the current page or route topic.",
+    "guidance": "Check the browser tab title across key pages and routes to ensure each view has a distinct, meaningful title."
+  },
+  {
+    "id": "kb-01",
+    "topic": "Keyboard Access",
+    "wcagLevel": "A",
+    "wcagCriterion": "2.1.1 Keyboard",
+    "title": "All functionality operable via keyboard",
+    "description": "All interactive elements can be reached and activated using a keyboard alone without requiring mouse hover or clicks.",
+    "guidance": "Press Tab, Shift+Tab, Enter, Space, and Arrow keys across menus, dialogs, tabs, and custom widgets."
+  },
+  {
+    "id": "kb-02",
+    "topic": "Keyboard Access",
+    "wcagLevel": "A",
+    "wcagCriterion": "2.1.2 No Keyboard Trap",
+    "title": "Keyboard focus is never trapped",
+    "description": "Keyboard users can move focus away from any component using standard keys such as Tab, Shift+Tab, or Escape.",
+    "guidance": "Tab into modals, drawers, embedded widgets, and date pickers, then verify you can exit or close them using only the keyboard."
+  },
+  {
+    "id": "kb-03",
+    "topic": "Keyboard Access",
+    "wcagLevel": "AA",
+    "wcagCriterion": "2.4.7 Focus Visible",
+    "title": "Keyboard focus indicator is clearly visible",
+    "description": "Every focusable link, button, and form field displays a clear visual focus outline when navigated via keyboard.",
+    "guidance": "Tab through the entire page and check that the active focus ring is never suppressed with outline: none or hidden behind sticky bars."
+  },
+  {
+    "id": "kb-04",
+    "topic": "Keyboard Access",
+    "wcagLevel": "A",
+    "wcagCriterion": "2.4.3 Focus Order",
+    "title": "Focus order follows a logical sequence",
+    "description": "Keyboard navigation moves through interactive controls in an order that matches the visual reading flow.",
+    "guidance": "Tab from top to bottom and verify focus does not jump unpredictably due to positive tabindex values or CSS visual reordering."
+  },
+  {
+    "id": "clr-01",
+    "topic": "Contrast & Color",
+    "wcagLevel": "AA",
+    "wcagCriterion": "1.4.3 Contrast (Minimum)",
+    "title": "Normal text meets 4.5:1 contrast ratio",
+    "description": "Standard body text, labels, links, and helper copy achieve at least a 4.5:1 contrast ratio against their background.",
+    "guidance": "Sample foreground and background colors in DevTools or a contrast checker, paying close attention to muted gray text and placeholders."
+  },
+  {
+    "id": "clr-02",
+    "topic": "Contrast & Color",
+    "wcagLevel": "AA",
+    "wcagCriterion": "1.4.3 Contrast (Minimum)",
+    "title": "Large text meets 3:1 contrast ratio",
+    "description": "Large headings (at least 18pt regular or 14pt bold) maintain at least a 3:1 contrast ratio against their background.",
+    "guidance": "Verify hero banners, section headings, and large stat numbers meet 3:1 contrast, especially over tinted cards or imagery."
+  },
+  {
+    "id": "clr-03",
+    "topic": "Contrast & Color",
+    "wcagLevel": "AA",
+    "wcagCriterion": "1.4.11 Non-text Contrast",
+    "title": "UI controls and states meet 3:1 contrast",
+    "description": "Input borders, toggle switches, focus indicators, and meaningful icons have at least a 3:1 contrast ratio against adjacent colors.",
+    "guidance": "Inspect form input boundaries, active tab indicators, checkboxes, and status icons on both default and focused states."
+  },
+  {
+    "id": "clr-04",
+    "topic": "Contrast & Color",
+    "wcagLevel": "A",
+    "wcagCriterion": "1.4.1 Use of Color",
+    "title": "Color is not the sole indicator of meaning",
+    "description": "Status badges, validation states, links in prose, and chart series convey meaning with text, icons, or patterns in addition to color.",
+    "guidance": "View the interface in grayscale and confirm errors, required fields, pass/fail tags, and inline links remain distinguishable."
+  },
+  {
+    "id": "hdg-01",
+    "topic": "Headings & Structure",
+    "wcagLevel": "A",
+    "wcagCriterion": "1.3.1 Info and Relationships",
+    "title": "Logical heading hierarchy with one H1",
+    "description": "Each page contains one primary <h1> and nests subsequent headings (<h2>–<h6>) sequentially without skipping levels.",
+    "guidance": "Inspect the heading outline in DevTools to ensure headings reflect document structure rather than visual font sizes."
+  },
+  {
+    "id": "hdg-02",
+    "topic": "Headings & Structure",
+    "wcagLevel": "AA",
+    "wcagCriterion": "2.4.6 Headings and Labels",
+    "title": "Headings accurately describe their sections",
+    "description": "Section headings and group labels are clear, concise, and help users scan page structure quickly.",
+    "guidance": "Read only the heading outline from top to bottom and verify it summarizes the page's main sections cleanly."
+  },
+  {
+    "id": "hdg-03",
+    "topic": "Headings & Structure",
+    "wcagLevel": "A",
+    "wcagCriterion": "1.3.1 Info and Relationships",
+    "title": "Semantic landmark regions structure the page",
+    "description": "Core page regions use semantic HTML landmarks such as <header>, <nav>, <main>, and <footer>.",
+    "guidance": "Inspect the DOM and verify there is one <main> region and that navigation menus and banners use appropriate landmark tags."
+  },
+  {
+    "id": "hdg-04",
+    "topic": "Headings & Structure",
+    "wcagLevel": "A",
+    "wcagCriterion": "2.4.1 Bypass Blocks",
+    "title": "Skip link or landmarks bypass repeated navigation",
+    "description": "Keyboard users can skip past repeated header menus directly to the main page content.",
+    "guidance": "Press Tab immediately after loading the page and confirm a visible 'Skip to main content' link moves focus to <main>."
+  },
+  {
+    "id": "frm-01",
+    "topic": "Forms & Feedback",
+    "wcagLevel": "A",
+    "wcagCriterion": "3.3.1 Error Identification",
+    "title": "Validation errors are clearly identified in text",
+    "description": "When form validation fails, the invalid field is programmatically marked and described in clear text.",
+    "guidance": "Submit a form with blank or malformed values and check for visible inline error text linked via aria-describedby and aria-invalid."
+  },
+  {
+    "id": "frm-02",
+    "topic": "Forms & Feedback",
+    "wcagLevel": "AA",
+    "wcagCriterion": "3.3.3 Error Suggestion",
+    "title": "Error messages explain how to fix input",
+    "description": "Validation feedback provides actionable guidance on correcting formatting or value errors rather than generic messages.",
+    "guidance": "Trigger validation errors on URL, email, or password fields and confirm the message states the expected format or constraint."
+  },
+  {
+    "id": "frm-03",
+    "topic": "Forms & Feedback",
+    "wcagLevel": "A",
+    "wcagCriterion": "3.3.2 Labels or Instructions",
+    "title": "Required fields and formats are explained upfront",
+    "description": "Users are informed which fields are mandatory and what input format is expected before submitting.",
+    "guidance": "Review form labels and helper text to verify required indicators (e.g., required attribute or text) and format hints are visible."
+  },
+  {
+    "id": "frm-04",
+    "topic": "Forms & Feedback",
+    "wcagLevel": "AA",
+    "wcagCriterion": "4.1.3 Status Messages",
+    "title": "Dynamic updates are announced to screen readers",
+    "description": "Status changes such as save confirmations, filter counts, and alerts use polite live regions without stealing focus.",
+    "guidance": "Trigger notifications, filters, or saves and inspect the DOM for role='status', role='alert', or aria-live='polite' containers."
+  },
+  {
+    "id": "alt-01",
+    "topic": "Alternative Text",
+    "wcagLevel": "A",
+    "wcagCriterion": "1.1.1 Non-text Content",
+    "title": "Informative images have meaningful alt text",
+    "description": "Images conveying content or context provide concise alt text that communicates the same information.",
+    "guidance": "Inspect <img> elements and confirm alt attributes describe the image purpose rather than filenames like 'img_01.png'."
+  },
+  {
+    "id": "alt-02",
+    "topic": "Alternative Text",
+    "wcagLevel": "A",
+    "wcagCriterion": "1.1.1 Non-text Content",
+    "title": "Decorative visuals are hidden from assistive tech",
+    "description": "Purely decorative images and icons use empty alt=\"\" or aria-hidden=\"true\" so screen readers skip them.",
+    "guidance": "Inspect decorative illustrations, dividers, and icons paired with visible text labels to ensure they do not add redundant speech."
+  },
+  {
+    "id": "alt-03",
+    "topic": "Alternative Text",
+    "wcagLevel": "A",
+    "wcagCriterion": "1.1.1 Non-text Content",
+    "title": "Functional images describe their action or destination",
+    "description": "Logos, image links, and graphic buttons use alt text that states where they lead or what action they perform.",
+    "guidance": "Check linked brand logos and image-based buttons to ensure alt text states the destination (e.g., 'ACME Portal Home')."
+  },
+  {
+    "id": "alt-04",
+    "topic": "Alternative Text",
+    "wcagLevel": "A",
+    "wcagCriterion": "1.1.1 Non-text Content",
+    "title": "Complex visuals include text alternatives",
+    "description": "Charts, diagrams, and infographics provide an adjacent text summary or accessible data table explaining key takeaways.",
+    "guidance": "Check dashboard charts or workflow diagrams to confirm users who cannot see the graphic can still access the underlying data."
+  }
+]
