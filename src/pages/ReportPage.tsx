@@ -1,5 +1,6 @@
 import {
   ArrowBack as ArrowBackIcon,
+  Download as DownloadIcon,
   Print as PrintIcon,
 } from '@mui/icons-material';
 import {
@@ -9,6 +10,7 @@ import {
   CardContent,
   Chip,
   Paper,
+  Snackbar,
   Stack,
   Table,
   TableBody,
@@ -18,6 +20,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { useEffect, useState } from 'react';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import { EmptyState } from '../components/EmptyState';
 import { MetricCards } from '../components/MetricCards';
@@ -26,6 +29,7 @@ import { useReviews } from '../context/ReviewContext';
 import { checklistCriteria, createEmptyFinding } from '../data/sampleReview';
 import { useReviewMetrics } from '../hooks/useReviewMetrics';
 import type { FindingStatus } from '../types/review';
+import { downloadReviewJson } from '../utils/exportHelpers';
 
 const STATUS_LABELS: Record<
   FindingStatus,
@@ -40,8 +44,15 @@ const STATUS_LABELS: Record<
 export function ReportPage() {
   const { id } = useParams<{ id: string }>();
   const { reviews } = useReviews();
+  const [snackbarMessage, setSnackbarMessage] = useState<string | null>(null);
   const review = reviews.find((item) => item.id === id);
   const { metrics } = useReviewMetrics(review);
+
+  useEffect(() => {
+    document.title = review
+      ? `Report: ${review.websiteName} — Accessibility Checklist Manager`
+      : 'Audit Report Not Found — Accessibility Checklist Manager';
+  }, [review]);
 
   if (!review || !metrics) {
     return (
@@ -90,14 +101,27 @@ export function ReportPage() {
           </Button>
         </Stack>
 
-        <Button
-          type="button"
-          variant="contained"
-          startIcon={<PrintIcon aria-hidden="true" />}
-          onClick={() => window.print()}
-        >
-          Print / Save PDF
-        </Button>
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <Button
+            type="button"
+            variant="outlined"
+            startIcon={<DownloadIcon aria-hidden="true" />}
+            onClick={() => {
+              const filename = downloadReviewJson(review, metrics);
+              setSnackbarMessage(`Downloaded ${filename}`);
+            }}
+          >
+            Download JSON
+          </Button>
+          <Button
+            type="button"
+            variant="contained"
+            startIcon={<PrintIcon aria-hidden="true" />}
+            onClick={() => window.print()}
+          >
+            Print / Save PDF
+          </Button>
+        </Stack>
       </Stack>
 
       <Card>
@@ -228,6 +252,14 @@ export function ReportPage() {
           </Table>
         </TableContainer>
       </Box>
+
+      <Snackbar
+        open={snackbarMessage !== null}
+        autoHideDuration={3500}
+        onClose={() => setSnackbarMessage(null)}
+        message={snackbarMessage}
+        className="no-print"
+      />
     </Stack>
   );
 }

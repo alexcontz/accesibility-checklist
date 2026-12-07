@@ -22,7 +22,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { EmptyState } from '../components/EmptyState';
 import { SeverityBadge } from '../components/SeverityBadge';
@@ -37,6 +37,10 @@ export function DashboardPage() {
   const [search, setSearch] = useState('');
   const [pendingDelete, setPendingDelete] = useState<Review | null>(null);
   const [snackbarMessage, setSnackbarMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.title = 'Dashboard — Accessibility Checklist Manager';
+  }, []);
 
   const reviewSummaries = useMemo(
     () =>

@@ -8,7 +8,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { useReviews } from '../context/ReviewContext';
 import type { CreateReviewInput } from '../types/review';
@@ -35,6 +35,10 @@ export function NewReviewPage() {
   const { createReview } = useReviews();
   const [values, setValues] = useState<CreateReviewInput>(INITIAL_VALUES);
   const [touched, setTouched] = useState<TouchedFields>(INITIAL_TOUCHED);
+
+  useEffect(() => {
+    document.title = 'Create New Audit — Accessibility Checklist Manager';
+  }, []);
 
   const errors = validateReviewForm(values);
   const isFormValid = Object.keys(errors).length === 0;
@@ -96,6 +100,11 @@ export function NewReviewPage() {
                 onChange={(e) => handleChange('websiteName', e.target.value)}
                 onBlur={() => handleBlur('websiteName')}
                 error={touched.websiteName && Boolean(errors.websiteName)}
+                FormHelperTextProps={
+                  touched.websiteName && errors.websiteName
+                    ? { role: 'alert' }
+                    : undefined
+                }
                 helperText={
                   touched.websiteName && errors.websiteName
                     ? errors.websiteName
@@ -114,6 +123,11 @@ export function NewReviewPage() {
                 onChange={(e) => handleChange('targetUrl', e.target.value)}
                 onBlur={() => handleBlur('targetUrl')}
                 error={touched.targetUrl && Boolean(errors.targetUrl)}
+                FormHelperTextProps={
+                  touched.targetUrl && errors.targetUrl
+                    ? { role: 'alert' }
+                    : undefined
+                }
                 helperText={
                   touched.targetUrl && errors.targetUrl
                     ? errors.targetUrl
@@ -131,6 +145,11 @@ export function NewReviewPage() {
                 onChange={(e) => handleChange('auditorName', e.target.value)}
                 onBlur={() => handleBlur('auditorName')}
                 error={touched.auditorName && Boolean(errors.auditorName)}
+                FormHelperTextProps={
+                  touched.auditorName && errors.auditorName
+                    ? { role: 'alert' }
+                    : undefined
+                }
                 helperText={
                   touched.auditorName && errors.auditorName
                     ? errors.auditorName
@@ -148,6 +167,11 @@ export function NewReviewPage() {
                 onChange={(e) => handleChange('scopeNotes', e.target.value)}
                 onBlur={() => handleBlur('scopeNotes')}
                 error={touched.scopeNotes && Boolean(errors.scopeNotes)}
+                FormHelperTextProps={
+                  touched.scopeNotes && errors.scopeNotes
+                    ? { role: 'alert' }
+                    : undefined
+                }
                 helperText={
                   touched.scopeNotes && errors.scopeNotes
                     ? errors.scopeNotes

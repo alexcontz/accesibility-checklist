@@ -18,8 +18,13 @@ function AppShell() {
       <Container
         component="main"
         id="main-content"
+        tabIndex={-1}
         maxWidth="lg"
-        sx={{ py: 4, flex: 1 }}
+        sx={{
+          py: 4,
+          flex: 1,
+          '&:focus': { outline: 'none' },
+        }}
       >
         {storageError && (
           <Alert

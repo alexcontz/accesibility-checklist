@@ -1,9 +1,13 @@
 import { Add as AddIcon, ArrowBack as ArrowBackIcon, ErrorOutline as ErrorOutlineIcon } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
+import { useEffect } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { EmptyState } from '../components/EmptyState';
 
 export function NotFoundPage() {
+  useEffect(() => {
+    document.title = '404 Not Found — Accessibility Checklist Manager';
+  }, []);
   return (
     <Stack spacing={3}>
       <Typography variant="h1" component="h1">

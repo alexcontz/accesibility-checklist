@@ -15,7 +15,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import { ChecklistItem } from '../components/ChecklistItem';
 import { EmptyState } from '../components/EmptyState';
@@ -45,6 +45,12 @@ export function ReviewWorkspacePage() {
 
   const review = reviews.find((item) => item.id === id);
   const { metrics, filteredCriteria } = useReviewMetrics(review, filters);
+
+  useEffect(() => {
+    document.title = review
+      ? `${review.websiteName} — Accessibility Checklist Manager`
+      : 'Audit Not Found — Accessibility Checklist Manager';
+  }, [review]);
 
   const groupedByTopic = useMemo(() => {
     if (!review) {

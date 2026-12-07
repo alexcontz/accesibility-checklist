@@ -65,6 +65,16 @@ export const theme = createTheme({
     borderRadius: 8,
   },
   components: {
+    MuiButtonBase: {
+      styleOverrides: {
+        root: {
+          '&:focus-visible': {
+            outline: '3px solid #1d4ed8',
+            outlineOffset: '2px',
+          },
+        },
+      },
+    },
     MuiButton: {
       styleOverrides: {
         root: {
