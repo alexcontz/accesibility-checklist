@@ -57,3 +57,10 @@ export interface ReviewMetrics {
   completionPercentage: number;
   severityCounts: Record<SeverityLevel, number>;
 }
+
+export interface ChecklistFilters {
+  search: string;
+  topic: ChecklistTopic | 'all';
+  status: FindingStatus | 'all';
+  severity: SeverityLevel | 'all';
+}
