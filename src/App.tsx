@@ -1,7 +1,12 @@
-import { Alert, Box, Container, Typography } from '@mui/material';
-import { BrowserRouter } from 'react-router-dom';
+import { Alert, Box, Container } from '@mui/material';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppHeader } from './components/AppHeader';
 import { useReviews } from './context/ReviewContext';
+import { DashboardPage } from './pages/DashboardPage';
+import { NewReviewPage } from './pages/NewReviewPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { ReportPage } from './pages/ReportPage';
+import { ReviewWorkspacePage } from './pages/ReviewWorkspacePage';
 
 function AppShell() {
   const { storageError, clearStorageError } = useReviews();
@@ -27,12 +32,13 @@ function AppShell() {
           </Alert>
         )}
 
-        <Typography variant="h1" component="h1" gutterBottom>
-          Accessibility Checklist Manager
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Manual web accessibility audit workspace.
-        </Typography>
+        <Routes>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/reviews/new" element={<NewReviewPage />} />
+          <Route path="/reviews/:id" element={<ReviewWorkspacePage />} />
+          <Route path="/reviews/:id/report" element={<ReportPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </Container>
     </Box>
   );
