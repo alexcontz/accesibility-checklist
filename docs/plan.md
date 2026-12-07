@@ -460,16 +460,29 @@ export interface ReviewMetrics {
     * Selected **native `window.print()` + `@media print`** instead of client-side PDF libraries.
     * Selected **empty default state + one-click "Load Sample Audit"** to showcase both empty state handling and immediate demo capability.
 * **2025-12-02: Agent scope clarification** — `.agents/` and `AGENTS.md` are developer-facing documentation for AI coding assistants only, not integrated into application runtime or UI. No registration mechanism needed.
+* **2026-12-07 (Phase 2 — Synchronous hydration & StrictMode-safe storage sync):** Initialized `ReviewContext` from `useLocalStorage` via `useReducer`'s lazy initializer (while retaining `LOAD_REVIEWS` in `reviewReducer.ts`) and persisted updates only when `state.reviews !== storedReviews`. This prevents an empty-state flash on reload, avoids overwriting corrupted storage on mount, and stays safe under React 19 `StrictMode`.
+* **2026-12-07 (Phase 3 — `StatusButtonGroup` layout & Vite 8 ESM icon imports):**
+  * Built `StatusButtonGroup` with 4 MUI `Button` controls (`role="group"` + `aria-pressed`) in a responsive CSS Grid (`2x2` on mobile, `4`-across on `sm+`) instead of `ToggleButtonGroup` to keep `>=44px` touch targets and clean wrapping at `320px`.
+  * Switched `@mui/icons-material` imports from deep default paths (e.g., `@mui/icons-material/Add`, which resolve to CommonJS and double-wrap under Vite 8 Rolldown) to named ESM imports from `@mui/icons-material`.
+  * Rendered `Notes` and text-only `Evidence` fields whenever `status !== 'not_tested'` (while keeping `Severity` strictly conditional on `status === 'fail'`) so evaluators can document rationale for `Pass` and `Not Applicable` checks as well as failures.
+* **2026-12-07 (Phase 6 — Zero-dependency unit tests with `node:test`):** Implemented the unit test suite in `tests/core.test.mjs` using Node.js 24's built-in `node:test` runner and Vite's `ssrLoadModule` instead of installing Vitest, keeping dependencies minimal and avoiding Vite 8 peer conflicts.
 
 ---
 
 ## 12. Completion Evidence
 
-> *To be populated upon project completion prior to final submission.*
-
 ### 12.1 Desktop & Mobile Screenshots
-* **Desktop (Dashboard / Workspace / Report):** *Pending implementation.*
-* **Mobile (320px–390px Viewport):** *Pending implementation.*
+* **Verification Status:** All 5 routes, interactive flows, and `@media print` layouts were built and verified via `npm run typecheck`, `npm run lint`, `npm test` (8/8 passing), and `npm run build`.
+* **Desktop (Dashboard / Workspace / Report):** *Capture locally via `npm run dev` before final coursework packaging (no GUI browser binary is installed in the CLI environment).*
+* **Mobile (320px–390px Viewport):** *Capture locally via browser DevTools device toolbar (`375px` / `320px`) showing `StatusButtonGroup` 2x2 wrap, stacked `FilterBar`, and responsive `MetricCards`.*
 
 ### 12.2 Plan vs. Final Implementation Comparison
-* *Pending implementation — will summarize what matched the original plan, any deferred optional items, and key lessons learned.*
+* **Matched Original Plan:**
+  * All 5 routes (`/`, `/reviews/new`, `/reviews/:id`, `/reviews/:id/report`, `*`) and every planned file in `src/` (`types/`, `data/`, `hooks/`, `context/`, `theme/`, `components/`, `pages/`, `utils/`).
+  * 24 curated WCAG 2.1 A/AA checks (4 per each of the 6 topics), empty initial state with one-click **Load Sample Audit**, normalized `Record<string, Finding>` state with `severity: null` invariant on non-fail items, resilient `useLocalStorage<T>`, real-time derived metrics, combined 4-way filtering, JSON export (`audit-[slug]-[date].json`), native `window.print()` + `@media print`, and confirmation dialogs for Delete and Reset.
+  * Self-compliance accessibility: skip link targeting focusable `<main id="main-content" tabIndex={-1}>`, one `<h1>` per route with sequential headings, per-route `document.title`, explicit `:focus-visible` rings, `aria-live="polite"` metrics/filter counts, `role="alert"` inline form errors, and WCAG AA contrast with icon+text labels.
+* **Deferred Optional Items (Section 2.2):**
+  * Kept the implementation deliberately simple by deferring the inline metadata edit modal, collapsible topic accordions, and per-finding copy-to-clipboard button.
+* **Key Lessons Learned:**
+  * Under Vite 8 (Rolldown), deep CJS imports like `@mui/icons-material/Add` double-wrap the default export; using named imports from `@mui/icons-material` guarantees pure ESM resolution.
+  * Adding `tabIndex={-1}` to `<main>` and updating `document.title` per route are tiny changes that close real WCAG 2.1 A gaps when dogfooding an accessibility tool.
